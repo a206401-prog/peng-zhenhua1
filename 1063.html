@@ -1,0 +1,1499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peng Zhenhua | Economics Student & Ski Enthusiast</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* 基础样式和变量定义 */
+        :root {
+            --primary: #4361ee;      /* UKM蓝 */
+            --secondary: #3a0ca3;    /* 深蓝 */
+            --accent: #f72585;       /* 粉色 */
+            --ski-blue: #4cc9f0;     /* 滑雪蓝 */
+            --ski-orange: #f8961e;   /* 滑雪橙 */
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #38b000;
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+            --border-radius: 12px;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #e6f7ff 0%, #f0f9ff 100%);
+            color: var(--dark);
+            line-height: 1.7;
+            min-height: 100vh;
+            padding-bottom: 30px;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(76, 201, 240, 0.05) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(248, 37, 133, 0.05) 0%, transparent 20%);
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+        }
+        
+        /* 页面显示控制 */
+        .page {
+            display: none;
+        }
+        
+        .page.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* 导航栏样式 */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 1.2rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            color: var(--ski-blue);
+            margin-right: 10px;
+        }
+        
+        .logo span {
+            color: var(--ski-orange);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 1.8rem;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: 50px;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+        }
+        
+        .nav-links a i {
+            margin-right: 8px;
+            font-size: 1.1rem;
+        }
+        
+        .nav-links a:hover, .nav-links a.active {
+            background-color: rgba(255, 255, 255, 0.15);
+            color: var(--ski-blue);
+            transform: translateY(-2px);
+        }
+        
+        .external-links {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .external-links a {
+            color: white;
+            font-size: 1.3rem;
+            transition: var(--transition);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .external-links a:hover {
+            color: var(--ski-orange);
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-3px);
+        }
+        
+        /* 主要内容区样式 */
+        main {
+            padding: 2.5rem 0;
+        }
+        
+        .page-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+        
+        .page-header h1 {
+            color: var(--secondary);
+            font-size: 2.8rem;
+            display: inline-block;
+            padding-bottom: 15px;
+            position: relative;
+        }
+        
+        .page-header h1:after {
+            content: '';
+            position: absolute;
+            width: 120px;
+            height: 5px;
+            background: linear-gradient(to right, var(--accent), var(--ski-blue));
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 5px;
+        }
+        
+        .page-subtitle {
+            color: var(--primary);
+            font-size: 1.2rem;
+            margin-top: 15px;
+            font-weight: 500;
+        }
+        
+        /* 卡片样式 */
+        .card {
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 2.2rem;
+            margin-bottom: 2.5rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border-top: 5px solid var(--primary);
+        }
+        
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+        }
+        
+        .card h2 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            font-size: 1.9rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .card h2 i {
+            margin-right: 12px;
+            color: var(--accent);
+        }
+        
+        /* 首页特定样式 */
+        .hero-section {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 3rem;
+            align-items: center;
+            margin-bottom: 4rem;
+        }
+        
+        .profile-img-container {
+            flex: 0 0 320px;
+            position: relative;
+        }
+        
+        .profile-img {
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: 5px solid white;
+        }
+        
+        .profile-img img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: var(--transition);
+        }
+        
+        .profile-img img:hover {
+            transform: scale(1.05);
+        }
+        
+        .ski-badge {
+            position: absolute;
+            bottom: -15px;
+            right: -15px;
+            background: linear-gradient(135deg, var(--ski-blue), var(--primary));
+            color: white;
+            padding: 12px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            z-index: 2;
+        }
+        
+        .ski-badge i {
+            margin-right: 8px;
+            font-size: 1.2rem;
+        }
+        
+        .hero-content {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .hero-content h1 {
+            color: var(--secondary);
+            font-size: 3rem;
+            margin-bottom: 10px;
+            line-height: 1.2;
+        }
+        
+        .hero-content .subtitle {
+            color: var(--primary);
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .hero-content .subtitle i {
+            margin-right: 10px;
+            color: var(--accent);
+        }
+        
+        .intro-text {
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+        
+        .tag-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 25px;
+        }
+        
+        .tag {
+            background: linear-gradient(135deg, var(--ski-blue), var(--primary));
+            color: white;
+            padding: 8px 18px;
+            border-radius: 50px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .tag i {
+            margin-right: 8px;
+        }
+        
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            background: rgba(67, 97, 238, 0.08);
+            border-radius: 10px;
+            transition: var(--transition);
+        }
+        
+        .contact-item:hover {
+            background: rgba(67, 97, 238, 0.15);
+            transform: translateY(-3px);
+        }
+        
+        .contact-item i {
+            color: var(--accent);
+            font-size: 1.3rem;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        /* 教育页面样式 */
+        .education-timeline {
+            position: relative;
+            padding-left: 40px;
+            margin-left: 20px;
+        }
+        
+        .education-timeline:before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(to bottom, var(--ski-blue), var(--primary));
+            border-radius: 2px;
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin-bottom: 2.5rem;
+            padding-left: 30px;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border-left: 4px solid var(--primary);
+        }
+        
+        .timeline-item:before {
+            content: '';
+            position: absolute;
+            left: -44px;
+            top: 30px;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: var(--accent);
+            border: 6px solid white;
+            box-shadow: 0 0 0 4px var(--primary);
+        }
+        
+        .timeline-date {
+            color: var(--accent);
+            font-weight: 700;
+            margin-bottom: 10px;
+            display: block;
+            font-size: 1.1rem;
+        }
+        
+        .timeline-item h3 {
+            color: var(--secondary);
+            margin-bottom: 8px;
+            font-size: 1.5rem;
+        }
+        
+        .institution {
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .institution i {
+            margin-right: 10px;
+            color: var(--ski-blue);
+        }
+        
+        .coursework-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .coursework-item {
+            background: rgba(67, 97, 238, 0.08);
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+        }
+        
+        /* 技能页面样式 */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2.5rem;
+        }
+        
+        .skill-category {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+        }
+        
+        .skill-category:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .skill-category h3 {
+            color: var(--secondary);
+            margin-bottom: 1.5rem;
+            padding-bottom: 10px;
+            border-bottom: 3px solid var(--ski-blue);
+            display: flex;
+            align-items: center;
+        }
+        
+        .skill-category h3 i {
+            margin-right: 12px;
+            color: var(--accent);
+        }
+        
+        .skill-item {
+            margin-bottom: 1.5rem;
+        }
+        
+        .skill-name {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .skill-bar {
+            height: 12px;
+            background-color: #e9ecef;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+        
+        .skill-level {
+            height: 100%;
+            background: linear-gradient(to right, var(--ski-blue), var(--primary));
+            border-radius: 6px;
+        }
+        
+        /* 成就页面样式 */
+        .achievements-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2.5rem;
+        }
+        
+        .achievement-card {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border-top: 5px solid var(--ski-orange);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        
+        .achievement-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+        }
+        
+        .achievement-icon {
+            font-size: 3rem;
+            color: var(--ski-orange);
+            margin-bottom: 1.5rem;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .achievement-card h3 {
+            color: var(--secondary);
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+        
+        .ski-progress {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px dashed #eee;
+        }
+        
+        .ski-stats {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 20px;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: block;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        /* 工作经历页面样式 */
+        .experience-timeline {
+            position: relative;
+            padding-left: 40px;
+            margin-left: 20px;
+        }
+        
+        .experience-timeline:before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(to bottom, var(--ski-orange), var(--accent));
+            border-radius: 2px;
+        }
+        
+        .experience-item {
+            position: relative;
+            margin-bottom: 2.5rem;
+            padding-left: 30px;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border-left: 4px solid var(--ski-orange);
+        }
+        
+        .experience-item:before {
+            content: '';
+            position: absolute;
+            left: -44px;
+            top: 30px;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: var(--primary);
+            border: 6px solid white;
+            box-shadow: 0 0 0 4px var(--ski-orange);
+        }
+        
+        .video-container {
+            margin-top: 3rem;
+            display: flex;
+            justify-content: center;
+        }
+        
+        .video-wrapper {
+            width: 100%;
+            max-width: 800px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            position: relative;
+        }
+        
+        .video-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(67, 97, 238, 0.7), rgba(58, 12, 163, 0.8));
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+        
+        .video-overlay i {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+        
+        .video-overlay h3 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+        
+        .video-placeholder {
+            width: 100%;
+            height: 450px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* 页脚样式 */
+        footer {
+            text-align: center;
+            padding: 2.5rem 0;
+            margin-top: 3rem;
+            color: var(--dark);
+            border-top: 1px solid rgba(0, 0, 0, 0.08);
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 20px;
+        }
+        
+        .footer-links a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 10px 20px;
+            border-radius: 50px;
+            background: rgba(67, 97, 238, 0.1);
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+        }
+        
+        .footer-links a:hover {
+            background: rgba(67, 97, 238, 0.2);
+            color: var(--secondary);
+            transform: translateY(-3px);
+        }
+        
+        .footer-links a i {
+            margin-right: 10px;
+        }
+        
+        /* 返回顶部按钮 */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, var(--accent), var(--ski-orange));
+            color: white;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(247, 37, 133, 0.3);
+            transition: var(--transition);
+            opacity: 0;
+            visibility: hidden;
+            z-index: 999;
+            border: none;
+            outline: none;
+        }
+        
+        .back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .back-to-top:hover {
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 15px 30px rgba(247, 37, 133, 0.4);
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 992px) {
+            .navbar {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .nav-links li {
+                margin: 5px 10px;
+            }
+            
+            .hero-section {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .profile-img-container {
+                flex: 0 0 280px;
+            }
+            
+            .ski-badge {
+                right: 50%;
+                transform: translateX(50%);
+            }
+            
+            .page-header h1 {
+                font-size: 2.3rem;
+            }
+            
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .container {
+                width: 95%;
+            }
+            
+            .card {
+                padding: 1.8rem;
+            }
+            
+            .page-header h1 {
+                font-size: 2rem;
+            }
+            
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+            
+            .footer-links {
+                flex-direction: column;
+                align-items: center;
+                gap: 15px;
+            }
+            
+            .education-timeline, .experience-timeline {
+                padding-left: 30px;
+                margin-left: 10px;
+            }
+            
+            .timeline-item:before, .experience-item:before {
+                left: -38px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <i class="fas fa-mountain-sun"></i> Peng <span>Zhenhua</span>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#" class="nav-link active" data-page="home"><i class="fas fa-home"></i> HOME</a></li>
+                    <li><a href="#" class="nav-link" data-page="education"><i class="fas fa-graduation-cap"></i> EDUCATION</a></li>
+                    <li><a href="#" class="nav-link" data-page="skill"><i class="fas fa-tools"></i> SKILL</a></li>
+                    <li><a href="#" class="nav-link" data-page="achievement"><i class="fas fa-trophy"></i> ACHIEVEMENT</a></li>
+                    <li><a href="#" class="nav-link" data-page="work"><i class="fas fa-briefcase"></i> WORK EXPERIENCE</a></li>
+                </ul>
+                <div class="external-links">
+                    <a href="https://www.ukm.my" target="_blank" title="UKM Website">
+                        <i class="fas fa-university"></i>
+                    </a>
+                    <a href="https://pengzhenhua-blog.com" target="_blank" title="My Blog">
+                        <i class="fas fa-blog"></i>
+                    </a>
+                </div>
+            </nav>
+        </div>
+    </header>
+    
+    <!-- 主要内容区 -->
+    <main class="container">
+        <!-- 首页 -->
+        <section id="home" class="page active">
+            <div class="page-header">
+                <h1>Welcome to My World</h1>
+                <p class="page-subtitle">Economics Student, Aspiring Analyst & Ski Enthusiast</p>
+            </div>
+            
+            <div class="hero-section">
+                <div class="profile-img-container">
+                    <div class="profile-img">
+                         <img src="C:\Users\29515\Desktop\img.png" alt="Peng Zhenhua">
+                    </div>
+                    <div class="ski-badge">
+                        <i class="fas fa-snowflake"></i> Ski Enthusiast
+                    </div>
+                </div>
+                <div class="hero-content">
+                    <h1>Peng Zhenhua</h1>
+                    <p class="subtitle"><i class="fas fa-chart-line"></i> Economics Student at UKM</p>
+                    <p class="intro-text">
+                        I'm a passionate Economics undergraduate at Universiti Kebangsaan Malaysia (UKM) with a keen interest in economic policy, data analysis, and financial markets. Beyond academics, I'm an avid skier who finds balance and inspiration on the slopes. I believe that the discipline and focus required in skiing translate directly to academic and professional success.
+                    </p>
+                    
+                    <div class="tag-list">
+                        <div class="tag"><i class="fas fa-university"></i> UKM Student</div>
+                        <div class="tag"><i class="fas fa-chart-line"></i> Economics</div>
+                        <div class="tag"><i class="fas fa-snowflake"></i> Alpine Skiing</div>
+                        <div class="tag"><i class="fas fa-globe-asia"></i> Mandarin & English</div>
+                        <div class="tag"><i class="fas fa-database"></i> Data Analysis</div>
+                    </div>
+                    
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <h4>Email</h4>
+                                <p>a206401@siswa.ukm.edu.my</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <div>
+                                <h4>Phone</h4>
+                                <p>+60 176212707</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <h4>Location</h4>
+                                <p>Bangi, Selangor, Malaysia</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-skiing"></i>
+                            <div>
+                                <h4>Ski Level</h4>
+                                <p>Advanced Intermediate</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h2><i class="fas fa-user"></i> About Me</h2>
+                <p>As a third-year Economics student at UKM, I'm deeply fascinated by how economic principles shape societies and influence decision-making at both micro and macro levels. My academic journey has equipped me with strong analytical skills and a nuanced understanding of market dynamics, fiscal policies, and economic development.</p>
+                <p>My passion for skiing began during a family trip to Japan when I was 15. Since then, I've skied in various destinations including Hokkaido, New Zealand, and the Swiss Alps. Skiing has taught me valuable lessons about risk assessment, perseverance, and adapting to changing conditions - skills that I apply to my academic work and personal projects.</p>
+                <p>I'm currently exploring the intersection of economics and environmental sustainability, particularly how economic incentives can drive green initiatives and sustainable development in Southeast Asia.</p>
+            </div>
+            
+            <div class="card">
+                <<video width="100%" controls>
+  <source src="video1.mp4" type="video/mp4">
+  <source src="video1.webm" type="video/webm">
+  您的浏览器不支持视频播放
+</video>
+
+      
+                
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 教育背景页面 -->
+        <section id="education" class="page">
+            <div class="page-header">
+                <h1>Education & Academics</h1>
+                <p class="page-subtitle">My Academic Journey at UKM and Beyond</p>
+            </div>
+            
+            <div class="card">
+                <h2><i class="fas fa-graduation-cap"></i> Academic Qualifications</h2>
+                <div class="education-timeline">
+                    <div class="timeline-item">
+                        <span class="timeline-date">2021 - Present (Expected Graduation: 2024)</span>
+                        <h3>Bachelor of Economics (Honors)</h3>
+                        <p class="institution"><i class="fas fa-university"></i> Universiti Kebangsaan Malaysia (UKM), Bangi</p>
+                        <p>Current CGPA: 3.75/4.00. Specializing in Applied Economics and Econometrics. Selected coursework includes:</p>
+                        <div class="coursework-list">
+                            <div class="coursework-item">Advanced Microeconomics</div>
+                            <div class="coursework-item">Econometric Analysis</div>
+                            <div class="coursework-item">International Trade Theory</div>
+                            <div class="coursework-item">Financial Economics</div>
+                            <div class="coursework-item">Development Economics</div>
+                            <div class="coursework-item">Environmental Economics</div>
+                        </div>
+                        <p style="margin-top: 15px;">Active member of UKM Economics Society and participant in multiple national-level economics competitions.</p>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <span class="timeline-date">2019 - 2020</span>
+                        <h3>Foundation in Economics</h3>
+                        <p class="institution"><i class="fas fa-university"></i> Universiti Kebangsaan Malaysia (UKM), Bangi</p>
+                        <p>Completed with Distinction (CGPA: 3.85/4.00). Key modules included Principles of Economics, Mathematics for Economics, Introduction to Statistics, and Academic Writing.</p>
+                        <p>Served as Class Representative and organized study groups for challenging quantitative modules.</p>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <span class="timeline-date">2017 - 2018</span>
+                        <h3>Sijil Pelajaran Malaysia (SPM)</h3>
+                        <p class="institution"><i class="fas fa-school"></i> SMK Bandar Baru Bangi</p>
+                        <p>Achieved 9A's including A+ in Additional Mathematics, Economics, and Accounting. Active in school's Economics Club and represented school in district-level economics quiz competitions.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h2><i class="fas fa-certificate"></i> Academic Certifications</h2>
+                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; margin-top: 20px;">
+                    <div style="background: rgba(76, 201, 240, 0.1); padding: 20px; border-radius: 10px; border-left: 4px solid var(--ski-blue);">
+                        <h3 style="color: var(--secondary); margin-bottom: 10px;">Data Analysis with Python</h3>
+                        <p>University of Michigan (Coursera) - 2023</p>
+                    </div>
+                    <div style="background: rgba(67, 97, 238, 0.1); padding: 20px; border-radius: 10px; border-left: 4px solid var(--primary);">
+                        <h3 style="color: var(--secondary); margin-bottom: 10px;">Financial Markets</h3>
+                        <p>Yale University (Coursera) - 2022</p>
+                    </div>
+                    <div style="background: rgba(248, 37, 133, 0.1); padding: 20px; border-radius: 10px; border-left: 4px solid var(--accent);">
+                        <h3 style="color: var(--secondary); margin-bottom: 10px;">Econometrics: Methods and Applications</h3>
+                        <p>Erasmus University Rotterdam (Coursera) - 2022</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h2><i class="fas fa-language"></i> Language Proficiency</h2>
+                <div class="skills-grid" style="grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));">
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>Mandarin Chinese</span>
+                            <span>Native</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-level" style="width: 100%;"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>English</span>
+                            <span>Fluent</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-level" style="width: 95%;"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>Malay (Bahasa Malaysia)</span>
+                            <span>Professional</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-level" style="width: 90%;"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>Cantonese</span>
+                            <span>Conversational</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-level" style="width: 80%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 技能页面 -->
+        <section id="skill" class="page">
+            <div class="page-header">
+                <h1>Skills & Competencies</h1>
+                <p class="page-subtitle">Academic, Technical, and Personal Skills</p>
+            </div>
+            
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h3><i class="fas fa-chart-line"></i> Economics & Analytics</h3>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>Statistical Analysis</span>
+                            <span>90%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-level" style="width: 90%;"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>Econometric Modeling</span>
+                            <span>85%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-level" style="width: 85%;"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>Financial Analysis</span>
+                            <span>80%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-level" style="width: 80%;"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>Economic Research</span>
+                            <span>88%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-level" style="width: 88%;"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>Policy Analysis</span>
+                            <span>82%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-level" style="width: 82%;"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="skill-category">
+                    <h3><i class="fas fa-laptop-code"></i> Technical Skills</h3>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>Microsoft Excel</span>
+                            <span>95%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-level" style="width: 95%;"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>Python (Pandas, NumPy)</span>
+                            <span>80%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-level" style="width: 80%;"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>R Programming</span>
+                            <span>75%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-level" style="width: 75%;"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>STATA</span>
+                            <span>85%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-level" style="width: 85%;"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>Tableau / Data Visualization</span>
+                            <span>78%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-level" style="width: 78%;"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="skill-category">
+                    <h3><i class="fas fa-skiing"></i> Skiing Skills</h3>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>Alpine Skiing</span>
+                            <span>88%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-level" style="width: 88%;"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>Off-Piste / Backcountry</span>
+                            <span>75%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-level" style="width: 75%;"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>Freestyle Basics</span>
+                            <span>65%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-level" style="width: 65%;"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>Ski Equipment Maintenance</span>
+                            <span>80%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-level" style="width: 80%;"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>Mountain Safety & Navigation</span>
+                            <span>85%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-level" style="width: 85%;"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="skill-category">
+                    <h3><i class="fas fa-users"></i> Interpersonal Skills</h3>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>Team Collaboration</span>
+                            <span>92%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-level" style="width: 92%;"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>Public Speaking</span>
+                            <span>85%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-level" style="width: 85%;"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>Critical Thinking</span>
+                            <span>90%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-level" style="width: 90%;"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>Problem Solving</span>
+                            <span>88%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-level" style="width: 88%;"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>Adaptability</span>
+                            <span>95%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-level" style="width: 95%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 成就页面 -->
+        <section id="achievement" class="page">
+            <div class="page-header">
+                <h1>Achievements & Accomplishments</h1>
+                <p class="page-subtitle">Academic Excellence and Personal Milestones</p>
+            </div>
+            
+            <div class="achievements-container">
+                <div class="achievement-card">
+                    <div class="achievement-icon">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <h3>UKM Dean's List</h3>
+                    <p>Achieved Dean's List recognition for 4 consecutive semesters (2021-2023) for maintaining a CGPA above 3.75. This places me in the top 10% of my Economics cohort.</p>
+                </div>
+                
+                <div class="achievement-card">
+                    <div class="achievement-icon">
+                        <i class="fas fa-medal"></i>
+                    </div>
+                    <h3>National Economics Competition</h3>
+                    <p>Led a team of 3 to 2nd place in the 2023 National Undergraduate Economics Competition organized by Bank Negara Malaysia. Our case study analyzed inflation dynamics in Southeast Asia.</p>
+                </div>
+                
+                <div class="achievement-card">
+                    <div class="achievement-icon">
+                        <i class="fas fa-award"></i>
+                    </div>
+                    <h3>Best Research Paper</h3>
+                    <p>Awarded "Best Undergraduate Research Paper" at UKM's 2022 Economics Symposium for my work on "The Economic Impact of Climate Change on Malaysian Agriculture".</p>
+                </div>
+                
+                <div class="achievement-card">
+                    <div class="achievement-icon">
+                        <i class="fas fa-skiing-nordic"></i>
+                    </div>
+                    <h3>Ski Racing Achievement</h3>
+                    <p>Completed the Niseko Grand Hirafu Giant Slalom race in 2022, finishing in the top 30% of my category. This was my first formal ski racing experience.</p>
+                </div>
+                
+                <div class="achievement-card">
+                    <div class="achievement-icon">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <h3>Data Analysis Competition</h3>
+                    <p>Won 3rd place in the 2023 DataFest Malaysia competition for developing an innovative visualization of economic indicators affecting Malaysian SMEs.</p>
+                </div>
+                
+                <div class="achievement-card">
+                    <div class="achievement-icon">
+                        <i class="fas fa-globe-asia"></i>
+                    </div>
+                    <h3>International Conference Presentation</h3>
+                    <p>Selected to present my research on "Digital Currency Adoption in ASEAN" at the 2023 ASEAN Undergraduate Economics Conference in Singapore.</p>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h2><i class="fas fa-skiing"></i> Skiing Progress & Milestones</h2>
+                <div class="ski-progress">
+                    <p>My skiing journey has been both challenging and rewarding. From my first lesson on the beginner slopes to confidently navigating black diamond runs, each season brings new skills and experiences.</p>
+                    
+                    <div class="ski-stats">
+                        <div class="stat-item">
+                            <span class="stat-value">5</span>
+                            <span class="stat-label">Ski Seasons</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value">12</span>
+                            <span class="stat-label">Resorts Visited</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value">200+</span>
+                            <span class="stat-label">Ski Days</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value">3</span>
+                            <span class="stat-label">Countries Skied</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 工作经历页面 -->
+        <section id="work" class="page">
+            <div class="page-header">
+                <h1>Work & Leadership Experience</h1>
+                <p class="page-subtitle">Professional Development and Extracurricular Leadership</p>
+            </div>
+            
+            <div class="card">
+                <h2><i class="fas fa-briefcase"></i> Professional Experience</h2>
+                <div class="experience-timeline">
+                    <div class="experience-item">
+                        <span class="timeline-date">June 2023 - August 2023</span>
+                        <h3>Economics Research Assistant</h3>
+                        <p class="institution"><i class="fas fa-university"></i> UKM Faculty of Economics and Business</p>
+                        <ul style="padding-left: 20px; margin-top: 10px;">
+                            <li>Assisted Dr. Aminah Yusof with research on "Regional Economic Disparities in Malaysia"</li>
+                            <li>Collected and analyzed socioeconomic data from 5 Malaysian states</li>
+                            <li>Prepared literature reviews and data visualizations for research papers</li>
+                            <li>Gained hands-on experience with STATA and advanced Excel functions</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="experience-item">
+                        <span class="timeline-date">January 2023 - Present</span>
+                        <h3>Economics Tutor</h3>
+                        <p class="institution"><i class="fas fa-chalkboard-teacher"></i> UKM Peer Tutoring Program</p>
+                        <ul style="padding-left: 20px; margin-top: 10px;">
+                            <li>Conduct weekly tutoring sessions for first-year economics students</li>
+                            <li>Develop study materials and practice problems for microeconomics and statistics</li>
+                            <li>Helped improve average exam scores of tutees by 15%</li>
+                            <li>Received "Outstanding Tutor" recognition for Spring 2023 semester</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="experience-item">
+                        <span class="timeline-date">March 2022 - December 2022</span>
+                        <h3>Part-Time Data Analyst</h3>
+                        <p class="institution"><i class="fas fa-chart-line"></i> Market Insights Malaysia</p>
+                        <ul style="padding-left: 20px; margin-top: 10px;">
+                            <li>Analyzed consumer spending data to identify market trends</li>
+                            <li>Created monthly reports on retail sector performance for clients</li>
+                            <li>Assisted in developing forecasting models using Python</li>
+                            <li>Improved data processing efficiency by implementing automated workflows</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h2><i class="fas fa-users"></i> Leadership & Extracurricular Activities</h2>
+                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 25px; margin-top: 20px;">
+                    <div style="background: rgba(67, 97, 238, 0.08); padding: 25px; border-radius: 10px; border-left: 4px solid var(--primary);">
+                        <h3 style="color: var(--secondary); margin-bottom: 10px; display: flex; align-items: center;">
+                            <i class="fas fa-user-friends" style="margin-right: 10px; color: var(--accent);"></i>
+                            Vice President, UKM Economics Society
+                        </h3>
+                        <p>Organized the 2023 Economics Week featuring industry speakers and career workshops. Increased society membership by 40% through targeted outreach.</p>
+                    </div>
+                    
+                    <div style="background: rgba(76, 201, 240, 0.08); padding: 25px; border-radius: 10px; border-left: 4px solid var(--ski-blue);">
+                        <h3 style="color: var(--secondary); margin-bottom: 10px; display: flex; align-items: center;">
+                            <i class="fas fa-skiing" style="margin-right: 10px; color: var(--ski-orange);"></i>
+                            Founder, UKM Winter Sports Club
+                        </h3>
+                        <p>Established Malaysia's first university winter sports club. Organized virtual training sessions and fundraising for members to experience skiing abroad.</p>
+                    </div>
+                    
+                    <div style="background: rgba(248, 37, 133, 0.08); padding: 25px; border-radius: 10px; border-left: 4px solid var(--accent);">
+                        <h3 style="color: var(--secondary); margin-bottom: 10px; display: flex; align-items: center;">
+                            <i class="fas fa-hands-helping" style="margin-right: 10px; color: var(--success);"></i>
+                            Volunteer Tutor, Education for All
+                        </h3>
+                        <p>Provide free economics and mathematics tutoring to underprivileged high school students in rural areas through weekend online sessions.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h2><i class="fas fa-video"></i> Project Showcase</h2>
+                <div class="video-container">
+                    <div class="video-wrapper">
+                        <div class="video-placeholder">
+                            <div class="video-overlay">
+                                <i class="fas fa-chart-line"></i
+                                iv>
+                            <img src="C:\Users\29515\Desktop\img2.jpg">
+
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <!-- 页脚 -->
+    <footer class="container">
+        <p>&copy; 2025 Peng Zhenhua. All Rights Reserved.</p>
+        <p style="margin-top: 10px; color: #666;">Economics Student | Ski Enthusiast | Future Analyst</p>
+        
+        <div class="footer-links">
+            <a href="https://www.ukm.my" target="_blank">
+                <i class="fas fa-university"></i> UKM Official Website
+            </a>
+            <a href="https://pengzhenhuaa206401.blogspot.com/" target="_blank">
+                <i class="fas fa-blog"></i> My Economics & Ski Blog
+            </a>
+            <a href="mailto:a206401@siswa.ukm.edu.my">
+                <i class="fas fa-envelope"></i> Contact Me
+            </a>
+        </div>
+    </footer>
+    
+    <!-- 返回顶部按钮 -->
+    <button class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+    
+    <script>
+        // 简化版页面导航功能
+        document.addEventListener('DOMContentLoaded', function() {
+            const navLinks = document.querySelectorAll('.nav-link');
+            const pages = document.querySelectorAll('.page');
+            const backToTopBtn = document.getElementById('backToTop');
+            
+            // 设置首页为可见，其他页面隐藏
+            pages.forEach(page => {
+                if (page.id !== 'home') {
+                    page.style.display = 'none';
+                }
+            });
+            
+            // 导航链接点击事件
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetPage = this.getAttribute('data-page');
+                    
+                    // 更新活动导航链接
+                    navLinks.forEach(nav => nav.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // 隐藏所有页面，显示目标页面
+                    pages.forEach(page => {
+                        page.style.display = 'none';
+                        page.classList.remove('active');
+                    });
+                    
+                    const targetElement = document.getElementById(targetPage);
+                    targetElement.style.display = 'block';
+                    
+                    // 添加淡入效果
+                    setTimeout(() => {
+                        targetElement.classList.add('active');
+                    }, 10);
+                    
+                    // 滚动到页面顶部
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            });
+            
+            // 返回顶部按钮功能
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 300) {
+                    backToTopBtn.classList.add('show');
+                } else {
+                    backToTopBtn.classList.remove('show');
+                }
+            });
+            
+            backToTopBtn.addEventListener('click', function() {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>
